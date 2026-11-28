@@ -45,18 +45,18 @@ async (page) => {
         ''
       ).trim();
       if (recorrido.etiquetaEsperada && !recorrido.etiquetaEsperada.test(texto)) {
-        hallazgos.push(`C.2 el regreso dice «${texto}» y no nombra el origen`);
+        hallazgos.push(`R-UI-08.2 el regreso dice «${texto}» y no nombra el origen`);
       }
 
       await regreso.click();
       await page.waitForTimeout(1200);
       if (rutaActual() !== origen) {
-        hallazgos.push(`C.1 volver llevó a ${rutaActual()} y no a ${origen}`);
+        hallazgos.push(`R-UI-08.1 volver llevó a ${rutaActual()} y no a ${origen}`);
       } else {
         await page.goBack();
         await page.waitForTimeout(1000);
         if (rutaActual() !== antesala) {
-          hallazgos.push(`C.3 Atrás del navegador fue a ${rutaActual()} y no a ${antesala}`);
+          hallazgos.push(`R-UI-08.3 Atrás del navegador fue a ${rutaActual()} y no a ${antesala}`);
         }
       }
       resultados.push((hallazgos.length ? 'FALLA ' : 'OK    ') + recorrido.nombre + (hallazgos.length ? ' · ' + hallazgos.join(' · ') : ` · «${texto}»`));

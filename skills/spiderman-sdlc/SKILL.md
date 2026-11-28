@@ -63,9 +63,10 @@ archivos están en [references/plantillas.md](references/plantillas.md).
 9. **Contexto:** las lecturas amplias del código se delegan a subagentes (Explore o general-purpose)
    con un encargo preciso; tú te quedas con la conclusión.
 10. **Eres el orquestador.** Cada fase tiene su skill cuando existe (`spiderman-sdlc-planificador`
-    para Planificar, `spiderman-sdlc-probador` para Probar); tú te aseguras de que se cumplan en
-    orden y de que nada se salte. Si el cambio tiene pantalla, la skill `reglas-ui` aplica al
-    prototipo, al spec y al código.
+    para Planificar, `spiderman-sdlc-prototipador` para Diseñar, `spiderman-sdlc-probador` para
+    Probar); tú te aseguras de que se cumplan en orden y de que nada se salte. Las reglas viven en
+    las skills de reglas (`reglas-ui` para pantallas): el spec cita por número las que aplican,
+    construir las cumple y el probador verifica esas mismas. Ninguna fase trae criterios propios.
 11. **El intent sigue abierto hasta que se fusiona el PR.** Si en cualquier fase aparece algo nuevo,
     pregunta: ¿es el mismo problema?
     - **Sí:** ampliación. El planificador la conversa (modo «ampliación») y se agrega al intent como
@@ -82,9 +83,10 @@ archivos están en [references/plantillas.md](references/plantillas.md).
 
 Las fases 1 y 2 las conduce la skill `spiderman-sdlc-planificador`: tipo de pedido, investigación
 previa, preguntas con opciones, resumen breve y confirmación. Úsala y sigue aquí desde la fase 3
-con el `intent.md` aprobado. Si hay pantalla nueva o cambia una existente, antes del spec se
-muestra un prototipo (`prototype` o `impeccable`) y Christian lo aprueba. El detalle de abajo
-queda como referencia de lo que el planificador debe cubrir.
+con el `intent.md` aprobado. Si hay pantalla nueva o cambia una existente, antes del spec el
+prototipo lo arma `spiderman-sdlc-prototipador`: copia fiel de la pantalla real y, sobre ella,
+solo el cambio. Christian lo aprueba; sin eso no se construye. El detalle de abajo queda como
+referencia de lo que el planificador debe cubrir.
 
 ## Fase 1 — Analizar
 
@@ -118,7 +120,9 @@ queda como referencia de lo que el planificador debe cubrir.
    transacción, compare-and-set, orden de candados igual al de los otros caminos que escriben lo mismo.
 4. Fuera de alcance, riesgos con su respuesta (incluido el orden de despliegue entre sistemas),
    pruebas y «Al cerrar».
-5. Pide la aprobación.
+5. Si hay pantalla: el enlace al prototipo aprobado y las reglas de `reglas-ui` que aplican, por
+   número (`R-UI-02`, `R-UI-07.6`).
+6. Pide la aprobación.
 
 ## Fase 4 — Plan
 

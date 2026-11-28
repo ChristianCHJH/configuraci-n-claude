@@ -83,8 +83,9 @@ Y estas cuatro, siempre que apliquen:
 
 - **Sede y permisos:** ¿cada sede ve solo lo suyo? ¿qué rol puede hacerlo?
 - **Dos personas a la vez:** ¿qué pasa si dos lo hacen sobre lo mismo?
-- **Pantalla:** si cambia lo que se ve, el siguiente paso es el prototipo (`prototype` o
-  `impeccable`) antes del spec.
+- **Pantalla:** si cambia lo que se ve, el siguiente paso es el prototipo con
+  `spiderman-sdlc-prototipador` (copia fiel de la pantalla real y, sobre ella, el cambio) antes
+  del spec.
 - **Otros repositorios:** si toca XMS, UMS o los robots, nómbralos.
 
 ## Paso 5 — Resumen y confirmación

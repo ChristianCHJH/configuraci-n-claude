@@ -22,7 +22,7 @@ corriges código: lo que falla vuelve a la fase de construcción con el orquesta
    la base no son claramente de prueba, te detienes y preguntas.
 2. **«Probé» es que lo viste.** Cada caso termina con lo que viste en la pantalla y lo que quedó en
    la base. Lo que no pudiste probar se dice tal cual.
-3. **Un caso por requisito del spec**, más los errores forzados de abajo.
+3. **Un caso por requisito del spec**, más los de las reglas de pantalla que el cambio toca.
 4. **Evidencia:** captura de cada paso clave y de cada error encontrado.
 5. **Limpias al final:** servicios detenidos, bases de prueba borradas, nada temporal suelto.
 
@@ -40,20 +40,19 @@ sede). Por cada requisito con pantalla:
 
 1. **Recorre el flujo de punta a punta** como lo haría la persona: entra, navega, busca, abre cada
    desplegable, llena cada campo, guarda.
-2. **Comprueba las reglas de pantalla** de la skill `reglas-ui`:
-   - al guardar, aviso en pantalla, o toast si el modal o la pantalla se cierran, con el dato
-     correcto;
-   - al buscar o cargar, indicador visible; sin resultados, mensaje;
-   - al guardar, botón deshabilitado mientras responde;
-   - cada control responde.
-3. **Confirma que se guardó de verdad:** lo que dice la pantalla coincide con la base.
-4. **Fuerza los errores:**
-   - texto donde van números, letras en una fecha, valores fuera de rango;
-   - obligatorios vacíos;
-   - doble clic en Guardar (debe quedar un solo registro);
-   - cancelar a mitad del flujo (no debe quedar nada a medias);
-   - un error del servidor (servicio vecino caído): mensaje entendible, sin códigos técnicos;
-   - lo que ya está escrito no se pierde cuando algo falla.
+2. **Comprueba las reglas de pantalla.** Las reglas viven en
+   [../reglas-ui/SKILL.md](../reglas-ui/SKILL.md); aquí no hay criterios propios. Por cada regla
+   que el cambio toca, haz lo que dice su «Se prueba» en la parte del probador: R-UI-01 (aviso con
+   el dato, cancelar a mitad), 02.4 (doble clic en Guardar), R-UI-03 (errores forzados en cada
+   campo) y 04.1–04.3 (desplegables, botones, servicio vecino caído). Lo que se ve sin guardar lo
+   revisa el verificador en el paso 3.
+3. **Confirma que se guardó de verdad:** lo que dice la pantalla coincide con la base, y donde la
+   regla dice que no se guarda nada (un rechazo, un cancelar), la base no cambió.
+4. **Si el cambio tiene prototipo aprobado**, la pantalla construida se ve como él: mismas piezas,
+   mismo orden, mismos textos. Cada diferencia es un ❌ o un desvío anotado en el plan.
+
+Cada caso del informe cita la regla que prueba (`R-UI-03.2`). Si ves algo que molesta y no está en
+ninguna regla, no lo cuentes como ❌: anótalo como «Candidata a regla» para `venom-skill`.
 
 ## Paso 3 — Revisar las pantallas tocadas
 

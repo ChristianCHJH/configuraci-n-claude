@@ -1,4 +1,4 @@
-- [Clon web Unimar](clon-web-unimar.md) — reconstruir unimar.com.pe en C:\Proyectos\unimar-web; scaffold listo, falta extraer con navegador
+﻿- [Clon web Unimar](clon-web-unimar.md) — reconstruir unimar.com.pe en C:\Proyectos\unimar-web; scaffold listo, falta extraer con navegador
 - [Plataforma de cursos](plataforma-cursos.md) — teacher-english es multi-curso; /profe-dev (Leo) gestiona JS/Docker/K8s, /teacher-ingles (Emily) el inglés (intocable)
 - [Wikis: commit sí, push no](wikis-commit-si-push-no.md) — vaults Unimar/Viernes: commit automático sin push; /unimar y /viernes solo por invocación explícita de Christian
 - [StarUML con colores](staruml-tablas-con-colores.md) — todo ERD que genere va con tablas en pastel agrupadas por rol funcional
@@ -14,6 +14,10 @@
 - [Quitar corregidos del artefacto](artefacto-auditoria-quitar-corregidos.md) — al terminar cada hallazgo de una auditoría en artefacto, sacarlo y republicar sin preguntar
 - [TMS en SQL Server 2016](tms-sql-server-2016.md) — prod y UAT son 2016: nada de T-SQL 2017+; prueba en 2016 nativo en Windows
 - [XMS sin datos reales](xms-sin-datos-reales.md) — xms-db de sap-mdm es solo prueba; esquema se cambia sin mover datos
+- [Intent 0012 guías en el Inicio](intent-0012-guias-en-el-inicio.md) — dona de guías (Ejecución+Concluidos, sin anulados) + pie con 4 estados; rama subida 2026-11-07 con el 0013; falta PR a develop
+- [Intent 0013 avance por contenedor](intent-0013-avance-por-contenedor.md) — Inicio y «Cerrar» ligan el viaje a la nave de su contenedor (HMM BLESSING); 4 commits 2026-11-07, sin push; rama subida 2026-11-07, falta PR a develop
+- [UMS accesos desde la ficha](ums-accesos-ficha-usuario.md) — EN PAUSA (2026-11-06, ~1 mes); FS-42/TS-015 aprobados, plan sin aprobar; worktree unimar-ums-accesos
+- [UMS en dos repos](ums-dos-repos.md) — unimar-ums activo vs ums-tms-gr (copia del 28-10 que PRD compila); preguntar el repo antes de un PR
 - [Carga de usuarios a UMS](carga-usuarios-ums.md) — padrón TMS Callao cargado en producción; el cargador necesita el parche CSRF/cookies que hizo el servidor
 - [Push de workflows en TMS](push-workflows-tms.md) — PAT local sin scope workflow; empujar con la credencial de gh; repos renombrados
 - [Intent 0003 correo de soporte](intent-0003-correos-soporte.md) — reducido a texto fijo desarrolladores@unimar.com.pe; en develop (PR #170); SISTEMA.md en PR #171
@@ -22,3 +26,31 @@
 - [Intent 0004 balanza vincula contenedor](intent-0004-balanza-vincula-contenedor.md) — en develop 2026-10-29 (TMS #176, XMS #95); falta desplegar, XMS primero
 - [Guía: código SAP del tipo de documento](guia-tipo-documento-sap.md) — guía manda codigo SAP (DNI=3), no SUNAT; hotfix PRs #167/#168
 - [Intent 0005 carga no homogénea](intent-0005-carga-no-homogenea.md) — varios equipos del mismo BL por viaje; rama subida 2026-10-29, falta PR a develop
+- [Intent 0006 tablero de citas](intent-0006-tablero-de-citas.md) — Inicio + inicio automático de RD; en QAS con UMS cargado 2026-11-02, falta producción; ajuste por nave en PR #196 (2026-11-05); lecciones del cargador UMS
+- [Intents 0007 y 0008](intent-0007-0008-marcas-y-conteo.md) — matriz de marcas + grados y conteo de pestañas; en develop por PR #184 (2026-11-02), falta desplegar
+- [No estimar contexto a ojo](contexto-no-estimar.md) — cortar solo con aviso del hook o /context; nunca sugerir chat nuevo al 18 %
+- [Intent 0009 filtro por guía](intent-0009-filtro-por-guia.md) — Ejecución/Concluidos filtran por estado de guía; PR #190 a develop abierto 2026-11-03
+- [Intent 0010 naves finalizadas](intent-0010-naves-finalizadas.md) — pestañas En curso/Finalizados; avance = llegados al DT; PR #191 a develop abierto 2026-11-04
+- [Barra de guías en Citas](barra-de-guias-citas.md) — cuenta lo mismo que la tabla (guía incluida); PR #200 develop y #201 main abiertos 2026-11-06, sin intent
+- [Intent 0014 marcas en Ejecución](intent-0014-marcas-en-ejecucion.md) — chips de marcas bajo el contenedor; 5 commits sin push 2026-11-07; falta PR a develop; API antes que web
+- [Huella del contrato (inmobiliaria)](inmobiliaria-huella-contrato.md) — #209 y #210 integrados; PR #213 (membresía) abierto; el logo de empresa NO se toca
+- [Intent 0011 cierre de nave](intent-0011-cierre-de-nave.md) — cerrar a mano naves fantasma desde el Inicio; E2E 9/9, commits y push de feat/cierre-de-nave 2026-11-06; falta PR a develop; UMS 2.2.0 antes de desplegar
+- [Intent 0015 clasificación en la guía](intent-0015-clasificacion-carga-guia.md) — GRL/PLG (IMO) → XMS → SAP I_CCRGA; retirado 2026-11-12; repuesto en ramas feat/reponer-clasificacion-guia 2026-11-20, faltan PR a develop; XMS real = unimar-tms-xms-gr
+- [Observabilidad de la suite](observabilidad-suite.md) — 0018/0019/0005 en develop; 0020 instalado en QAS, #216/#217 y XMS #113 en develop; falta conectar-apps y cierre; bitácora para PRD en artefacto
+- [Inicio compacto](inicio-compacto.md) — mosaicos por IP + tabla con scroll (#207 develop, #208 main); ETB/TB + menú ⋯ del Consolidado en #209 solo develop; 2026-11-10
+- [Intent 0017 teléfono del conductor](intent-0017-telefono-del-conductor.md) — cond_telefono SAP→XMS→TMS; E2E 11/11; TMS #213 en develop, XMS #108 pendiente; despliegue API→web→XMS→SAP
+- [Intent 0021 SMS de la guía (Clicklab)](sms-clicklab-guia.md) — Clicklab = Infobip; E2E 12/12; PR TMS #219 y XMS #114 a develop 2026-11-14; falta SMS real en QAS
+- [UMS: clave repetida al restablecer](ums-restablecer-clave-repetida.md) — decía «código vencido»; PR #3 a develop en umsgr (2026-11-12); falta saber entorno y URL del botón
+- [Intent 0016 filtro por clasificación](intent-0016-filtro-clasificacion-imo.md) — filtro en Más filtros (Ejecución/Concluidos, se guarda) + chip «IMO 3»; probado 2026-11-10 en worktree unimar_tms-filtro-clasificacion, sin commits
+- [Intent 0022 cita compartida](intent-0022-cita-compartida.md) — Chancay: una cita para todos los contenedores; marca por IP; E2E 11/11; ramas subidas 2026-11-14, faltan PR a develop; web antes que API
+- [RAG de soporte Unimar](rag-soporte-unimar.md) — plan en artefacto 2aiq9cWHGHQsG46ktr9fm2; acciones (Jira+intranet) en servicio MCP aparte unimar-soporte-acciones :8095 (2026-11-19); 62 fichas
+- [Preguntas en Excel (RAG)](preguntas-en-excel.md) — dudas a revision/preguntas-abiertas.xlsx con supuesto por defecto; no frenar el trabajo
+- [Intent 0023 citas por hora](intent-0023-citas-por-hora.md) — dashboard por hora + descarga por nave + «Buscar» en guías; PR #224 en develop 2026-11-25; falta UMS 2.3.0 y fila del README
+- [Diagramas: mapa de servidores](diagramas-mapa-servidores.md) — integración = cajas por VM + flechas numeradas; nunca diagrama de secuencia
+- [Robot R4 fechas APM](robot-apm-r4.md) — intent 0003 automatizadores (worktree -apm) + 0024 TMS; APM con Akamai exige Chrome; sin ETB; 2026-11-23 en preguntas
+- [Oscar TI, SICNI de Procesos](roles-soporte-oscar-procesos.md) — Oscar (TI) canaliza soporte; Angelo infra TI, David jefe de TI; SICNI de Procesos; solo Estado INI
+- [Robot de citas APM](robot-citas-apm.md) — VBS+Extranet+2Captcha mapeado 2026-11-26 sin Confirmar; falta corrida real y DPW
+- [Saldo DPORT R5 + TMS 0025](saldo-dport-r5.md) — robot DP World cada 30 min → Consolidado; PR #8 y #226 fusionados 2026-11-25, falta desplegar en QAS; worktrees feat/saldo-dport, sin commits
+- [Skills del SDLC](skills-sdlc-estructura.md) — orquestador + fases (planificador, prototipador, probador); reglas centralizadas en reglas-<área>; venom con aprobación; 7 pendientes — 2026-11-28
+- [Ideas pasan por Venom](ideas-pasan-por-venom.md) — idea de cómo trabajar → cuestionar dónde va; acoplar o crear skill
+- [Prototipo copia fiel](prototipo-copia-fiel.md) — cambio de pantalla: copia fiel de develop y solo lo pedido; nunca de frente

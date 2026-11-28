@@ -1,29 +1,32 @@
-# Plantilla de una regla dentro de una skill de dominio
+# Plantilla de una regla
+
+Así se escribe una regla dentro de su skill de reglas. Ejemplo real, de `reglas-ui`:
 
 ```markdown
-### R-SEG-01 · Autorización a nivel de objeto (BOLA / IDOR)
+### R-UI-03 · Validar lo que se escribe
 
-**Qué evita:** que un usuario lea o cambie un registro de otra sede pasando su id.
-Fuente: OWASP API1:2023 · CWE-639.
+**Por qué:** un dato mal escrito que pasa se vuelve un dato malo en la base; un error que no dice
+cómo corregir obliga a adivinar.
+Fuente: Nielsen, heurística 5 · WCAG 2.2, criterios 3.3.1 y 3.3.3.
 
-**Al escribir el spec (Diseñar):** por cada ruta con id, decir a quién pertenece el recurso
-(sede, conductor, global) y qué responde si no es suyo.
-
-**Al escribir el código (Construir):** toda ruta con `:id` de un recurso de sede cumple una de tres:
-1. lleva `@AcotadaASede`;
-2. se acota en la consulta (`condicionDeSede`) y figura en `ACOTADA_EN_LA_CONSULTA`;
-3. es global y figura en `GLOBALES_CON_MOTIVO` con el motivo escrito.
-Los ids que llegan en el cuerpo se validan igual.
-
-**Cómo se verifica:** `cobertura-de-sede.spec.ts` y una prueba de integración: otra sede → 404.
-
-**Origen:** Gaps de Alberto, G01 (2026-11-27).
+- **Al diseñar:** cada campo tiene su tipo, si es obligatorio y su rango.
+- **Al construir:**
+  1. El campo usa el tipo correcto y no acepta lo que no corresponde.
+  2. El error aparece junto al campo y dice cómo corregir.
+  3. Si algo falla, no se pierde lo que la persona ya escribió.
+  4. La API valida lo mismo.
+- **Se prueba (probador):** texto donde van números, obligatorios vacíos, fuera de rango.
 ```
 
 Reglas de la plantilla:
 
-- El código de la regla usa el prefijo del dominio: `R-SEG`, `R-BD`, `R-SQL`, `R-CONC`, `R-INT`,
-  `R-CONT`, `R-ARQ`, `R-UI`, `R-GOB`.
-- Siempre dos momentos: qué se decide al diseñar y qué se hace al construir.
-- La forma de cumplirla nombra lo que existe en el repositorio, no un ejemplo genérico.
-- Sin «Cómo se verifica», la regla es solo un consejo: dilo si no hay guardia ni prueba.
+- El código usa el prefijo de su skill: `R-UI`, `R-BACK`, `R-BD`, `R-SEG`. Los puntos de
+  «Al construir» van numerados para citarlos (`R-UI-03.2`). Un número no se reutiliza ni se
+  cambia: una regla retirada queda como «Retirada (fecha): motivo».
+- **Por qué** va primero y en palabras simples: es lo que Christian lee para aceptarla.
+- Siempre los dos momentos: qué se decide al diseñar y qué se hace al construir.
+- La regla no nombra un proyecto. La forma concreta de un repositorio va en
+  `references/<repo>.md` de la misma skill.
+- **Se prueba** dice quién la verifica (probador, verificador, guardia, revisión del PR) y cómo.
+  Sin eso, la regla es solo un consejo: dilo.
+- Al agregarla, se suma su fila al índice de la skill, con su origen y la fecha de aprobación.
