@@ -108,7 +108,11 @@ recomendada y por qué. Una pregunta a la vez.
 Sin un hallazgo, ordena lo que ya existe:
 
 1. Lista cada skill (repositorio y personales) con su dominio, la etapa en que entra y si es del
-   proyecto o personal.
+   proyecto o personal. **Ordénalas por el SDLC**: Planificar, Diseñar, Construir, Probar,
+   Desplegar, Mantener, una sección por etapa y en ese orden. Cada skill va en la etapa donde entra
+   primero; si cruza a otras, dilo en la fila («también en Construir»). Una etapa sin skills se
+   muestra igual, marcada como hueco. Lo que no pertenece al SDLC del proyecto va al final, agrupado
+   por familia en una sola línea cada una.
 2. Marca solapes (dos skills que dicen lo mismo), huecos (dominios sin skill) y skills que nadie
    activa (su `description` no nombra el momento en que deberían entrar).
 3. Devuelve una tabla y una recomendación corta por fila. No cambias nada sin aprobación.
