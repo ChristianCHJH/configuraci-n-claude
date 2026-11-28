@@ -45,13 +45,17 @@ borrar de cada fila y el paginador, y la cabecera y el menú no eran los reales.
 ## Paso 1 — Encontrar la pantalla
 
 1. La ruta en el router del front, el componente y la URL. Lee el componente para saber con qué
-   piezas está hecha (filtros, tabla, botones y avisos compartidos) y si existe `DESIGN.md`.
-2. Levanta el front de la rama, o usa el que ya está levantado. Si pide login, busca las
+   piezas está hecha (filtros, tabla, botones y avisos compartidos).
+2. **`DESIGN.md` primero.** Si el repositorio tiene pantallas y no tiene `DESIGN.md` en la raíz,
+   antes de prototipar propón crearlo con `/impeccable document`: sale de los estilos y
+   componentes que ya existen, no se inventa. Christian lo revisa y lo aprueba; el commit lo decide
+   él. Desde ahí, el prototipo y las dos propuestas toman el aspecto de ese archivo.
+3. Levanta el front de la rama, o usa el que ya está levantado. Si pide login, busca las
    credenciales de prueba en la documentación del proyecto; si no hay, pídelas.
-3. Si no se puede ver la pantalla, dilo y pregunta. Si Christian acepta seguir sin verla, el
+4. Si no se puede ver la pantalla, dilo y pregunta. Si Christian acepta seguir sin verla, el
    prototipo se arma leyendo todo lo que pinta el componente y se marca «armado desde el código,
    sin ver la pantalla».
-4. **Pantalla nueva:** copia el marco real y toma de una pantalla hermana (del mismo tipo: bandeja,
+5. **Pantalla nueva:** copia el marco real y toma de una pantalla hermana (del mismo tipo: bandeja,
    formulario, detalle) sus piezas. Di cuál tomaste.
 
 ## Paso 2 — Capturar
