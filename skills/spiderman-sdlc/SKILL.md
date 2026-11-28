@@ -54,7 +54,7 @@ archivos están en [references/plantillas.md](references/plantillas.md).
    tarea no está terminada sin la prueba funcional de punta a punta (fase 6). Si algo no se probó,
    se dice tal cual.
 7. **Git:** nada de commit, push ni PR sin la confirmación explícita de Christian, aunque él lo haya
-   pedido antes (lo exige el `CLAUDE.md`). Los commits siguen `christian-commit`: máximo 5 palabras,
+   pedido antes (lo exige el `CLAUDE.md`). Los commits siguen `spiderman-commit`: máximo 5 palabras,
    sin firma, uno por tema. `gh pr create` está bloqueado por una regla `deny`: no se esquiva; se le
    dejan a Christian el comando y la descripción.
 8. **No toques el árbol de trabajo de Christian sin mirarlo.** Antes de cambiar de rama, `git status`.

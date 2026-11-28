@@ -58,7 +58,7 @@ Segmento según lo que pida el usuario:
    Éxito = aparecen `App Bundle upload complete`, `Committing changes` y `BUILD SUCCESSFUL`.
 
 6. **Commit automático**: tras un paso 5 exitoso, commitear siempre el cambio de
-   versión (`app/build.gradle.kts`) con las reglas de `christian-commit`:
+   versión (`app/build.gradle.kts`) con las reglas de `spiderman-commit`:
    `chore(app): versión <versionName>`, sin firma de Claude, sin push, solo ese
    archivo. No pedir permiso. Si el paso 5 falló o el usuario canceló, no commitear.
 

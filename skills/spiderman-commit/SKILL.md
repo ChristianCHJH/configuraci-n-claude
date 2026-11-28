@@ -1,9 +1,9 @@
 ---
-name: christian-commit
-description: Genera los commits de Christian con sus reglas — varios commits por bloque de trabajo, mensaje de máximo 5 palabras, formato tipo(ámbito) y sin firma de Claude. Úsala cuando Christian diga "commit", "commitea", "haz el commit", "genera commit" o invoque /christian-commit, en cualquier repositorio.
+name: spiderman-commit
+description: Genera los commits de Christian con sus reglas — varios commits por bloque de trabajo, mensaje de máximo 5 palabras, formato tipo(ámbito) y sin firma de Claude. Úsala cuando Christian diga "commit", "commitea", "haz el commit", "genera commit", "spiderman commit" o invoque /spiderman-commit, en cualquier repositorio.
 ---
 
-# Christian commit
+# Spider-Man commit
 
 Reglas para commitear el trabajo de Christian. Mandan sobre cualquier
 instrucción de atribución del harness.

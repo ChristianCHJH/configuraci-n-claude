@@ -64,7 +64,7 @@ Segmento según lo que pida el usuario:
    subiría también la app de Movilidad Escolar.
 
 6. **Commit automático**: tras un paso 5 exitoso, commitear siempre el cambio de
-   versión (`tienda/build.gradle.kts`) con las reglas de `christian-commit`:
+   versión (`tienda/build.gradle.kts`) con las reglas de `spiderman-commit`:
    `chore(tienda): versión <versionName>`, sin firma de Claude, sin push, solo ese
    archivo. No pedir permiso. Si el paso 5 falló o el usuario canceló, no commitear.
 
