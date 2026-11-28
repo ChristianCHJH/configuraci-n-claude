@@ -63,7 +63,9 @@ archivos están en [references/plantillas.md](references/plantillas.md).
 9. **Contexto:** las lecturas amplias del código se delegan a subagentes (Explore o general-purpose)
    con un encargo preciso; tú te quedas con la conclusión.
 10. **Eres el orquestador.** Cada fase tiene su skill cuando existe (`spiderman-sdlc-planificador`
-    para Planificar); tú te aseguras de que se cumplan en orden y de que nada se salte.
+    para Planificar, `spiderman-sdlc-probador` para Probar); tú te aseguras de que se cumplan en
+    orden y de que nada se salte. Si el cambio tiene pantalla, la skill `reglas-ui` aplica al
+    prototipo, al spec y al código.
 11. **El intent sigue abierto hasta que se fusiona el PR.** Si en cualquier fase aparece algo nuevo,
     pregunta: ¿es el mismo problema?
     - **Sí:** ampliación. El planificador la conversa (modo «ampliación») y se agrega al intent como
@@ -152,6 +154,11 @@ queda como referencia de lo que el planificador debe cubrir.
 - Las guardias del repositorio (compatibilidad de SQL, cobertura, formato, script de migraciones).
 
 ## Fase 6 — Prueba funcional de punta a punta (obligatoria)
+
+La conduce la skill `spiderman-sdlc-probador`: prueba de punta a punta, prueba como usuario en el
+navegador (flujos, errores forzados, avisos y carga según `reglas-ui`) y revisión de las pantallas
+tocadas con `spiderman-verificador-pantallas`. Lo de abajo queda como referencia de lo que el
+probador debe cubrir.
 
 El objetivo es ver el flujo funcionar como lo verá el usuario o el sistema vecino. Detalle práctico
 y trampas conocidas en [references/prueba-funcional.md](references/prueba-funcional.md).
