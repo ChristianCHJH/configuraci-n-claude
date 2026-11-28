@@ -62,10 +62,23 @@ archivos están en [references/plantillas.md](references/plantillas.md).
    Nunca `git stash` a secas: `git stash push -u -m "<etiqueta>"` y `apply` por SHA.
 9. **Contexto:** las lecturas amplias del código se delegan a subagentes (Explore o general-purpose)
    con un encargo preciso; tú te quedas con la conclusión.
+10. **Eres el orquestador.** Cada fase tiene su skill cuando existe (`spiderman-sdlc-planificador`
+    para Planificar); tú te aseguras de que se cumplan en orden y de que nada se salte.
+11. **El intent sigue abierto hasta que se fusiona el PR.** Si en cualquier fase aparece algo nuevo,
+    pregunta: ¿es el mismo problema?
+    - **Sí:** ampliación. El planificador la conversa (modo «ampliación») y se agrega al intent como
+      «Ampliación (AAAA-MM-DD)», sin reescribir lo anterior. Después, en cadena y solo en lo que toca:
+      el spec suma sus `REQ`, el plan suma sus pasos y, si cambia una pantalla, se ajusta el
+      prototipo. Lo ya construido no se rehace si no lo afecta.
+    - **No:** intent nuevo. El PR actual no crece.
+    Con el PR fusionado, el intent se cierra: lo que venga es otro intent.
+12. **Puerta antes del PR: `SISTEMA.md`.** No propones commits ni PR mientras `intent/SISTEMA.md` de
+    cada repositorio tocado no esté actualizado (fase 7, paso 1). Si falta, lo dices y lo haces
+    primero.
 
 ## Fases 1 y 2 — Planificar
 
-Las fases 1 y 2 las conduce la skill `spiderman-planificador`: tipo de pedido, investigación
+Las fases 1 y 2 las conduce la skill `spiderman-sdlc-planificador`: tipo de pedido, investigación
 previa, preguntas con opciones, resumen breve y confirmación. Úsala y sigue aquí desde la fase 3
 con el `intent.md` aprobado. Si hay pantalla nueva o cambia una existente, antes del spec se
 muestra un prototipo (`prototype` o `impeccable`) y Christian lo aprueba. El detalle de abajo

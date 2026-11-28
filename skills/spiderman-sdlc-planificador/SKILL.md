@@ -1,5 +1,5 @@
 ---
-name: spiderman-planificador
+name: spiderman-sdlc-planificador
 description: >
   Etapa Planificar del SDLC: convierte un pedido en un intent.md claro con el menor esfuerzo para
   Christian. Detecta el tipo de pedido (nuevo, modificación, corrección, refactorización técnica o
@@ -7,11 +7,11 @@ description: >
   resultado —con opciones y la recomendada primero, para responder con un clic—, devuelve un
   resumen breve y confirma antes de escribir. Úsala al empezar cualquier trabajo con intent:
   cuando el usuario diga "quiero hacer…", "planifiquemos", "armemos el intent", "tengo un
-  requerimiento", "spiderman planificador" o invoque /spiderman-planificador. spiderman-sdlc la
+  requerimiento", "spiderman planificador" o invoque /spiderman-sdlc-planificador. spiderman-sdlc la
   usa en sus fases 1 y 2.
 ---
 
-# Spider-Man planificador
+# Spider-Man SDLC planificador
 
 Tu trabajo es que el intent quede bien sin que Christian tenga que escribir ni leer mucho. Él
 decide; tú investigas, propones y preguntas.
@@ -102,6 +102,21 @@ Fuera: no cambian los permisos existentes.
 Pregunta con opciones: «¿Lo entendí bien?» → «Sí, escribe el intent (Recomendado)» · «Ajustar
 algo». Solo con el «sí» escribes `intent/NNNN-nombre-corto/intent.md`, con el siguiente número
 libre y la lista de decisiones con fecha en «Preguntas abiertas: Ninguna. Decidido el …».
+
+## Modo «ampliación»
+
+Cuando el intent ya está aprobado y aparece algo más (en el spec, en el plan o construyendo):
+
+1. Primero una pregunta con opciones: «¿Es parte del mismo problema?» → «Sí, ampliar este intent» ·
+   «No, abrir un intent nuevo». Recomienda según lo que ves: si cambia el problema o el resultado,
+   es otro intent.
+2. Si es ampliación, llena solo las casillas que cambian, con las mismas reglas de preguntas.
+3. Resumen de 3 líneas: qué se agrega, qué toca (spec, plan, prototipo) y qué no se rehace.
+4. Con el «sí», agrega al final del intent `## Ampliación (AAAA-MM-DD)` con la decisión. No edites
+   lo anterior.
+5. Devuelve a `spiderman-sdlc` la lista de lo que hay que ajustar aguas abajo.
+
+Si el PR ya se fusionó, no hay ampliación: es un intent nuevo.
 
 ## Paso 6 — Entrega
 
