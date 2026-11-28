@@ -1,5 +1,5 @@
 ---
-name: spiderman-curador-skills
+name: venom-skill
 description: >
   Convierte hallazgos en reglas que no se vuelven a romper. Toma un hallazgo (un punto de los gaps,
   un comentario de revisión, un bug que se repite o una buena práctica), lo nombra con su término
@@ -9,11 +9,11 @@ description: >
   Pregunta cuando no está claro si amerita, y no escribe nada sin aprobación. También ordena las
   skills que ya existen: dice a qué dominio y etapa pertenece cada una y cuáles se solapan. Úsala
   cuando el usuario diga "clasifica este gap", "¿esto amerita skill?", "convierte esto en regla",
-  "súmalo a la skill de seguridad", "revisa mis skills", "curador de skills", "spiderman curador"
-  o invoque /spiderman-curador-skills, opcionalmente con un código de gap (G01), un enlace o una ruta.
+  "súmalo a la skill de seguridad", "revisa mis skills", "curador de skills", "venom", "venom skill", "fusiona esto en una skill"
+  o invoque /venom-skill, opcionalmente con un código de gap (G01), un enlace o una ruta.
 ---
 
-# Spider-Man curador de skills
+# Venom Skill
 
 Un hallazgo que solo se corrige vuelve a aparecer en el siguiente desarrollo. Esta skill lo
 convierte en una regla que Claude aplica sola la próxima vez, y decide si además hace falta algo
