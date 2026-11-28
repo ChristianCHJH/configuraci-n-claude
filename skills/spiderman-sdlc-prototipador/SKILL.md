@@ -7,8 +7,9 @@ description: >
   todas las columnas, la selección, las acciones de cada fila y el paginador—, la compara lado a
   lado hasta que no falte nada, y recién sobre esa copia agrega solo lo pedido, marcado y con una
   vista «Hoy / Con el cambio». Nunca diseña desde la descripción ni se va de frente al código:
-  muestra el prototipo y espera la aprobación. Para una pantalla nueva, parte del marco real y de
-  las piezas de una pantalla hermana. Úsala cuando el usuario diga "prototipa", "prototipo",
+  muestra el prototipo y espera la aprobación. Para una pantalla nueva, arma tres alternativas
+  dentro del marco real, cada una para una necesidad distinta, con un selector para compararlas.
+  Úsala cuando el usuario diga "prototipa", "prototipo", "dame opciones de pantalla",
   "maqueta", "muéstrame cómo quedaría", "quiero un botón más en…", "agrega a la pantalla…", "arma
   la pantalla", "spiderman prototipador" o invoque /spiderman-sdlc-prototipador.
 ---
@@ -49,14 +50,14 @@ borrar de cada fila y el paginador, y la cabecera y el menú no eran los reales.
 2. **`DESIGN.md` primero.** Si el repositorio tiene pantallas y no tiene `DESIGN.md` en la raíz,
    antes de prototipar propón crearlo con `/impeccable document`: sale de los estilos y
    componentes que ya existen, no se inventa. Christian lo revisa y lo aprueba; el commit lo decide
-   él. Desde ahí, el prototipo y las dos propuestas toman el aspecto de ese archivo.
+   él. Desde ahí, el prototipo y sus propuestas toman el aspecto de ese archivo.
 3. Levanta el front de la rama, o usa el que ya está levantado. Si pide login, busca las
    credenciales de prueba en la documentación del proyecto; si no hay, pídelas.
 4. Si no se puede ver la pantalla, dilo y pregunta. Si Christian acepta seguir sin verla, el
    prototipo se arma leyendo todo lo que pinta el componente y se marca «armado desde el código,
    sin ver la pantalla».
 5. **Pantalla nueva:** copia el marco real y toma de una pantalla hermana (del mismo tipo: bandeja,
-   formulario, detalle) sus piezas. Di cuál tomaste.
+   formulario, detalle) sus piezas. Di cuál tomaste. Después van las tres alternativas del paso 4.
 
 ## Paso 2 — Capturar
 
@@ -97,30 +98,55 @@ La copia sale de la pantalla, no de una interpretación:
 4. Si el cambio tiene estados (guardando, aviso al guardar, cargando, vacío, error de un campo),
    botones para verlos. Y la vista en celular si la pantalla se usa ahí.
 
-### Dos propuestas cuando hay algo que diseñar
+### Cuántas propuestas
 
-Si el cambio pide decidir cómo se ve algo que no existe (una pantalla nueva, un bloque nuevo, un
-componente sin vecino que copiar), arma **dos propuestas** sobre la misma copia fiel:
-
-- **Propuesta A — `impeccable`**, en modo refinamiento: conserva la identidad de la pantalla.
-- **Propuesta B — `ui-ux-pro-max`**: lee [../ui-ux-pro-max/SKILL.md](../ui-ux-pro-max/SKILL.md)
-  y usa solo sus guías de UX (distribución, formularios, navegación, datos). En un sistema que ya
-  existe, sus estilos, paletas y fuentes no se usan.
+| El cambio… | Propuestas |
+|---|---|
+| repite una pieza que ya existe (un botón como el de al lado, una columna, un filtro como los vecinos) | **una**: no hay nada que diseñar, se copia el vecino |
+| agrega algo nuevo dentro de una pantalla que existe (un bloque, un componente sin vecino) | **dos**, A y B, sobre la misma copia fiel |
+| es una pantalla nueva | **tres alternativas**, cada una para una necesidad distinta |
 
 El aspecto (colores, fuentes, espacios, componentes) nunca se elige: sale del `DESIGN.md` o, si no
 hay, de los estilos y componentes del proyecto. En unimar_tms: `src/apps/web/src/estilos.css` (tema,
-Inter, IBM Plex Mono para códigos) y `src/apps/web/src/compartido/componentes/`.
+Inter, IBM Plex Mono para códigos) y `src/apps/web/src/compartido/componentes/`. Lo que
+`impeccable` o `ui-ux-pro-max` recomienden y no esté en `reglas-ui` es sugerencia, no regla:
+anótalo como «Candidata a regla» para `venom-skill`.
 
-El selector queda **Hoy / Propuesta A / Propuesta B**. Las dos respetan la copia, el `DESIGN.md`
-y `reglas-ui`; solo difiere lo nuevo. Al presentarlas, una línea por propuesta: qué decidió
-distinto y por qué.
+### Dos propuestas: algo nuevo dentro de una pantalla
 
-Si el cambio solo repite una pieza que ya existe (un botón como el de al lado, una columna más,
-un filtro como los vecinos), va **una sola propuesta**: no hay nada que diseñar, se copia el
-vecino.
+- **Propuesta A — `impeccable`**, en modo refinamiento: conserva la identidad de la pantalla.
+- **Propuesta B — `ui-ux-pro-max`**: lee [../ui-ux-pro-max/SKILL.md](../ui-ux-pro-max/SKILL.md)
+  y usa solo sus guías de UX (distribución, formularios, navegación, datos); sus estilos, paletas
+  y fuentes no se usan.
 
-Lo que `impeccable` o `ui-ux-pro-max` recomienden y no esté en `reglas-ui` es sugerencia, no
-regla: anótalo como «Candidata a regla» para `venom-skill`.
+El selector queda **Hoy / Propuesta A / Propuesta B**. Solo difiere lo nuevo. Al presentarlas, una
+línea por propuesta: qué decidió distinto y por qué.
+
+### Tres alternativas: pantalla nueva
+
+Una pantalla nueva no tiene «Hoy» que copiar, pero sí marco: las tres van dentro del menú y la
+cabecera reales, con el aspecto del `DESIGN.md` y las piezas del proyecto.
+
+1. **Primero, las tres necesidades.** Antes de diseñar, nombra a quién sirve cada alternativa y
+   para qué tarea, con frases de la operación. Ejemplo, una pantalla de citas: «ver todas las del
+   día de un vistazo» (densa, para vigilar), «resolver una cita a fondo» (lista y detalle al lado),
+   «encontrar rápido la que falla» (agrupada por problema). Si dos alternativas sirven a la misma
+   necesidad y solo cambian de color o de orden, una sobra: busca otra necesidad.
+2. **Tres, no más.** Ni una recomendada con dos de relleno: las tres tienen que poder ganar.
+3. **Cada una funciona.** Datos con la forma real (nombres, números y estados plausibles), los
+   filtros y botones responden, y cumple `reglas-ui`. Nada de «aquí iría…». Las arma `impeccable`
+   y se revisan con las guías de `ui-ux-pro-max`.
+4. **Un selector** arriba del artefacto para pasar de una a otra. Revisa las tres tú mismo antes de
+   mostrarlas: que abran, que respondan y que no haya errores en la consola.
+5. **Preséntalas con una tabla honesta** y no elijas por Christian:
+
+   | Alternativa | A quién sirve | Cuándo gana | Qué cuesta |
+   |---|---|---|---|
+
+   Si te pregunta cuál elegirías, responde con una razón de la operación.
+6. **Después de elegir**, se puede pedir otra ronda alrededor de la elegida («más como la 2, pero
+   con…»), o mezclar dos. La elegida queda como el prototipo aprobado; las otras se quitan del
+   artefacto.
 
 ## Paso 5 — Mostrar y esperar
 
