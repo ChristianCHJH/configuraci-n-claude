@@ -63,6 +63,14 @@ archivos están en [references/plantillas.md](references/plantillas.md).
 9. **Contexto:** las lecturas amplias del código se delegan a subagentes (Explore o general-purpose)
    con un encargo preciso; tú te quedas con la conclusión.
 
+## Fases 1 y 2 — Planificar
+
+Las fases 1 y 2 las conduce la skill `spiderman-planificador`: tipo de pedido, investigación
+previa, preguntas con opciones, resumen breve y confirmación. Úsala y sigue aquí desde la fase 3
+con el `intent.md` aprobado. Si hay pantalla nueva o cambia una existente, antes del spec se
+muestra un prototipo (`prototype` o `impeccable`) y Christian lo aprueba. El detalle de abajo
+queda como referencia de lo que el planificador debe cubrir.
+
 ## Fase 1 — Analizar
 
 1. Lee lo que trae Christian (un documento, un enlace de Claude Docs, una conversación, un ticket).
