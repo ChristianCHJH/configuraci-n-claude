@@ -100,7 +100,12 @@ componente sin vecino que copiar), arma **dos propuestas** sobre la misma copia 
 
 - **Propuesta A — `impeccable`**, en modo refinamiento: conserva la identidad de la pantalla.
 - **Propuesta B — `ui-ux-pro-max`**: lee [../ui-ux-pro-max/SKILL.md](../ui-ux-pro-max/SKILL.md)
-  y usa su búsqueda y sus guías para el tipo de producto.
+  y usa solo sus guías de UX (distribución, formularios, navegación, datos). En un sistema que ya
+  existe, sus estilos, paletas y fuentes no se usan.
+
+El aspecto (colores, fuentes, espacios, componentes) nunca se elige: sale del `DESIGN.md` o, si no
+hay, de los estilos y componentes del proyecto. En unimar_tms: `src/apps/web/src/estilos.css` (tema,
+Inter, IBM Plex Mono para códigos) y `src/apps/web/src/compartido/componentes/`.
 
 El selector queda **Hoy / Propuesta A / Propuesta B**. Las dos respetan la copia, el `DESIGN.md`
 y `reglas-ui`; solo difiere lo nuevo. Al presentarlas, una línea por propuesta: qué decidió
