@@ -35,6 +35,8 @@
     return alturas.size;
   };
 
+  const textoPropio = (el) => [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(' ').trim();
+
   const elementos = [...document.querySelectorAll('body *')].filter(esVisible);
   const desplazable = (valor) => valor === 'auto' || valor === 'scroll' || valor === 'overlay';
   const recorta = (valor) => valor === 'hidden' || valor === 'clip';
@@ -105,7 +107,7 @@
 
   const textoAplastado = elementos
     .filter((el) => {
-      const texto = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(' ').trim();
+      const texto = textoPropio(el);
       if (texto.length < 8) return false;
       const lineas = lineasDelTexto(el);
       const palabras = texto.split(/\s+/).length;
@@ -149,6 +151,54 @@
     .slice(0, 10)
     .map((el) => ({ elemento: describir(el), caja: caja(el) }));
 
+  const MESES = { enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06', julio: '07', agosto: '08', septiembre: '09', setiembre: '09', octubre: '10', noviembre: '11', diciembre: '12' };
+  const FECHA_EN_LETRAS = new RegExp(`\\b(\\d{1,2}) de (${Object.keys(MESES).join('|')})(?: de|,)? (\\d{4})\\b`, 'gi');
+  const DATO_EN_TEXTO = /(S\/|US\$)\s?\d[\d,]*(\.\d+)?|\b\d{2}\/\d{2}\/\d{4}\b/g;
+  const MONTO_EN_CERO = /^(S\/|US\$)0(\.0+)?$/;
+  const datosDelTexto = (texto) => (texto
+    .replace(FECHA_EN_LETRAS, (_, dia, mes, anio) => `${dia.padStart(2, '0')}/${MESES[mes.toLowerCase()]}/${anio}`)
+    .match(DATO_EN_TEXTO) || [])
+    .map((dato) => dato.replace(/\s+/g, ''))
+    .filter((dato) => !MONTO_EN_CERO.test(dato));
+  const LISTA = 'table, [role="table"], [role="grid"], ul, ol';
+  const apariciones = new Map();
+  elementos.forEach((el) => new Set(datosDelTexto(textoPropio(el))).forEach((dato) => {
+    apariciones.set(dato, [...(apariciones.get(dato) || []), { el, lista: el.closest(LISTA) }]);
+  }));
+  const datosRepetidos = [...apariciones]
+    .filter(([, veces]) => veces.length > 1 && !veces.every(({ lista }) => lista && lista === veces[0].lista))
+    .slice(0, 15)
+    .map(([dato, veces]) => ({
+      dato,
+      veces: veces.length,
+      en: [...new Map(veces.map(({ el, lista }) => [lista || el, el])).values()].slice(0, 4).map(describir),
+    }));
+
+  const TEXTO_TECNICO = /\bundefined\b|\bnull\b|\bNaN\b|\[object Object\]|Invalid Date|\b(Type|Reference|Syntax|Range)Error\b|Http failure|Internal Server Error|Bad Request|Unauthorized|Forbidden|Not Found|Exception\b|ECONNREFUSED|Cannot read propert|status code [45]\d\d|\b([Ee]rror|[Ss]tatus|[Cc]ódigo)\s*:?\s*[45]\d\d\b/;
+  const valorDeCampo = (el) => (el.matches('input:not([type="hidden"]):not([type="password"]), textarea') ? el.value : '');
+  const textoTecnico = elementos
+    .map((el) => ({ el, coincidencia: `${textoPropio(el)} ${valorDeCampo(el)}`.match(TEXTO_TECNICO) }))
+    .filter(({ coincidencia }) => coincidencia)
+    .slice(0, 15)
+    .map(({ el, coincidencia }) => ({ elemento: describir(el), coincide: coincidencia[0] }));
+
+  const INDICADOR_DE_CARGA = '[aria-busy="true"], [role="progressbar"]:not([aria-valuenow]), [class*="spinner"], [class*="skeleton"], [class*="animate-spin"], [class*="animate-pulse"], [class*="loading"], [class*="cargando"]';
+  const cargandoVisible = elementos
+    .filter((el) => el.matches(INDICADOR_DE_CARGA) || /^(cargando|buscando|loading)\b/i.test(textoPropio(el)))
+    .filter((el) => !el.parentElement || !el.parentElement.closest(INDICADOR_DE_CARGA))
+    .slice(0, 10)
+    .map((el) => ({ elemento: describir(el), caja: caja(el) }));
+
+  const tablasVaciasSinMensaje = [...document.querySelectorAll('table')]
+    .filter(esVisible)
+    .filter((tabla) => tabla.tBodies.length > 0 && [...tabla.tBodies].every((bloque) => !(bloque.innerText || '').trim()))
+    .map((tabla) => ({ tabla: describir(tabla), caja: caja(tabla) }));
+
+  const imagenesSinDiferir = [...document.querySelectorAll('img')]
+    .filter((img) => img.loading !== 'lazy' && img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().top > alto)
+    .slice(0, 10)
+    .map((img) => ({ elemento: describir(img), archivo: img.currentSrc.split('/').pop().slice(0, 60) }));
+
   return {
     url: location.href,
     viewport: { ancho, alto },
@@ -169,5 +219,10 @@
     tablasConScrollHorizontal,
     controlesConScrollHorizontal,
     datosPartidos,
+    datosRepetidos,
+    textoTecnico,
+    cargandoVisible,
+    tablasVaciasSinMensaje,
+    imagenesSinDiferir,
   };
 }
