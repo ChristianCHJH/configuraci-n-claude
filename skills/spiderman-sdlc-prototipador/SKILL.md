@@ -93,6 +93,26 @@ La copia sale de la pantalla, no de una interpretación:
 4. Si el cambio tiene estados (guardando, aviso al guardar, cargando, vacío, error de un campo),
    botones para verlos. Y la vista en celular si la pantalla se usa ahí.
 
+### Dos propuestas cuando hay algo que diseñar
+
+Si el cambio pide decidir cómo se ve algo que no existe (una pantalla nueva, un bloque nuevo, un
+componente sin vecino que copiar), arma **dos propuestas** sobre la misma copia fiel:
+
+- **Propuesta A — `impeccable`**, en modo refinamiento: conserva la identidad de la pantalla.
+- **Propuesta B — `ui-ux-pro-max`**: lee [../ui-ux-pro-max/SKILL.md](../ui-ux-pro-max/SKILL.md)
+  y usa su búsqueda y sus guías para el tipo de producto.
+
+El selector queda **Hoy / Propuesta A / Propuesta B**. Las dos respetan la copia, el `DESIGN.md`
+y `reglas-ui`; solo difiere lo nuevo. Al presentarlas, una línea por propuesta: qué decidió
+distinto y por qué.
+
+Si el cambio solo repite una pieza que ya existe (un botón como el de al lado, una columna más,
+un filtro como los vecinos), va **una sola propuesta**: no hay nada que diseñar, se copia el
+vecino.
+
+Lo que `impeccable` o `ui-ux-pro-max` recomienden y no esté en `reglas-ui` es sugerencia, no
+regla: anótalo como «Candidata a regla» para `venom-skill`.
+
 ## Paso 5 — Mostrar y esperar
 
 1. Publica el artefacto (con la skill `artifact-design`, como cualquier página; el aspecto es el de
