@@ -17,7 +17,7 @@ Estado al 2026-11-28 (todo en `~/.claude/skills`, subido a main del repo de conf
 - Renombres previos: `christian-commit` → `spiderman-commit`; borradas `caveman-commit` y `spiderman-tonto`.
 
 **Pendiente:**
-0. **`reglas-codigo` (5.ª skill de reglas, Clean Code/SOLID/patrones/POO/funcional/eventos):** Christian revisa 55 reglas en el artefacto https://claude.ai/artifact/96toafNT8iifn2j7uJD2Te (2026-11-29) y marca Acepto/Dudas/No. Leer sus decisiones con `ArtifactData list` de la colección `decisiones`; la skill se escribe solo con las «Acepto», y las «Dudas» se conversan. Agregarla a la taxonomía de venom (prefijo R-COD). Ojo: la copia local de `unimar_arch` está atrasada (llega a ADR-0104) y unimar-core no está instalado (clon en `C:	mp\estandar`).
+0. **`reglas-codigo` (5.ª skill de reglas, Clean Code/SOLID/patrones/POO/funcional/eventos):** Christian revisa 55 reglas en el artefacto https://claude.ai/artifact/96toafNT8iifn2j7uJD2Te (2026-11-29) y marca Acepto/Dudas/No. Leer sus decisiones con `ArtifactData list` de la colección `decisiones`; la skill se escribe solo con las «Acepto», y las «Dudas» se conversan. Agregarla a la taxonomía de venom (prefijo R-COD). Ojo: la copia local de `unimar_arch` está atrasada (llega a ADR-0104) y unimar-core no está instalado (clon en `C:\tmp\estandar`).
 1. Christian revisa los gaps de Alberto uno por uno con `/venom-skill` (no agregar ninguno sin su aprobación).
 2. `spiderman-auditor-unimar`: que reporte unimar-core como «candidatas» que no bloquean (propuesto, sin hacer).
 3. Anexo de código por regla en `reglas-ui` (`references/patrones-react.md`) y la regla de piezas compartidas (vieja regla 7 de tonto).
