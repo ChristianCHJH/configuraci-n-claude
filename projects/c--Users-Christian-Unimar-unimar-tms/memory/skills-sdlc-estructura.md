@@ -17,6 +17,7 @@ Estado al 2026-11-28 (todo en `~/.claude/skills`, subido a main del repo de conf
 - Renombres previos: `christian-commit` → `spiderman-commit`; borradas `caveman-commit` y `spiderman-tonto`.
 
 **Pendiente:**
+0b. **23 observaciones del intent 0026** (filtros y columnas) pasadas por Venom en https://claude.ai/artifact/NEpuoqXkRtKazeDBHT2UdF (2026-12-01): 12 amplían reglas-ui, 4 crean R-UI-11 a 13, 3 crean reglas-seguridad/backend/bd, 2 son del TMS (anexo), 2 en duda. Leer decisiones con `ArtifactData list` de `decisiones` (ids obs-N); escribir solo las «Acepto». Choque: la 1 reemplaza R-UI-10.2.
 0. **`reglas-codigo` (5.ª skill de reglas, Clean Code/SOLID/patrones/POO/funcional/eventos):** Christian revisa 55 reglas en el artefacto https://claude.ai/artifact/96toafNT8iifn2j7uJD2Te (2026-11-29) y marca Acepto/Dudas/No. Leer sus decisiones con `ArtifactData list` de la colección `decisiones`; la skill se escribe solo con las «Acepto», y las «Dudas» se conversan. Agregarla a la taxonomía de venom (prefijo R-COD). Ojo: la copia local de `unimar_arch` está atrasada (llega a ADR-0104) y unimar-core no está instalado (clon en `C:\tmp\estandar`).
 1. Christian revisa los gaps de Alberto uno por uno con `/venom-skill` (no agregar ninguno sin su aprobación).
 2. `spiderman-auditor-unimar`: que reporte unimar-core como «candidatas» que no bloquean (propuesto, sin hacer).
