@@ -4,7 +4,7 @@ description: >
   Reglas de pantalla del flujo SDLC, en un solo lugar: confirmar lo que se guarda, mostrar que algo
   está cargando, validar lo que se escribe, que cada control responda, buen uso del espacio,
   celular y tablet, scroll y paginación, volver a la pantalla de origen, un dato en un solo lugar y
-  no consultar nada que no se pidió. Úsala al diseñar o prototipar una pantalla, al escribir el spec
+  no consultar nada que no se pidió, que cada acción diga qué hace (tooltip con la pieza compartida), usar siempre las piezas compartidas del proyecto, que el Excel salga con formato, colores del sistema y un nombre de archivo legible, filtros con muchas opciones en un selector y filas con encabezado y el dato principal primero. Úsala al diseñar o prototipar una pantalla, al escribir el spec
   de un cambio con pantalla y al escribir o revisar código de frontend. spiderman-sdlc-probador,
   spiderman-verificador-pantallas y spiderman-sdlc-prototipador verifican estas mismas reglas por
   su número (R-UI-xx).
@@ -35,6 +35,12 @@ se inventa otro. Si el repositorio tiene anexo en [references/](references/) (po
 | R-UI-08 | Volver lleva a la pantalla de origen | verificador de pantallas (regla C) |
 | R-UI-09 | Un dato, un lugar | verificador de pantallas (regla E) |
 | R-UI-10 | Nada se consulta antes de pedirlo | verificador de pantallas (regla G) |
+| R-UI-11 | Cada acción dice qué hace | acordada con Christian, 2026-12-10 |
+| R-UI-12 | Una pieza compartida por cada cosa que se repite | acordada con Christian, 2026-12-10 |
+| R-UI-13 | El Excel sale listo para usar | acordada con Christian, 2026-12-10 |
+| R-UI-14 | Sin textos de ayuda que nadie pidió | acordada con Christian, 2026-12-12 |
+| R-UI-15 | Filtros con muchas opciones van en un selector | acordada con Christian, 2026-12-12 |
+| R-UI-16 | Filas que se leen solas: encabezado y orden | acordada con Christian, 2026-12-12 |
 
 ---
 
@@ -112,12 +118,16 @@ mostrar detalles técnicos en los errores).
   3. Si una consulta o un guardado falla, la pantalla lo dice con un mensaje entendible (si el
      backend manda el texto, tal cual); no se queda vacía ni cargando como si nada.
   4. Nunca texto técnico a la vista: `undefined`, `null`, `NaN`, `[object Object]`,
-     `Invalid Date`, `500`, `TypeError`, un stack, o inglés en una app en español.
+     `Invalid Date`, `500`, `TypeError`, un stack, o inglés en una app en español. Tampoco un
+     código interno en `MAYÚSCULAS_CON_GUION_BAJO` (`CITAS_SIN_REGISTRAR`): en una lista o un
+     aviso se dice en palabras («Citas sin registrar»). El código solo se ve en un detalle técnico
+     pensado para soporte, junto a su texto.
 - **Se prueba:**
   - Probador: abrir cada desplegable, pulsar cada botón, y guardar con un servicio vecino caído
     (04.1–04.3).
   - Verificador: botones que no hacen nada y textos que no se entienden (04.2); falla simulada de
-    la consulta principal (04.3); texto técnico con la sonda (04.4).
+    la consulta principal (04.3); texto técnico con la sonda (04.4), incluidos los códigos en
+    mayúsculas con guion bajo.
 
 ### R-UI-05 · El espacio se usa bien
 
@@ -239,3 +249,128 @@ Fuente: rendimiento web (carga diferida y espera al escribir) · OWASP API4:2023
   5. Lo pesado espera: modales, pestañas y rutas que no se abrieron no bajan su código al entrar
      (carga diferida), ni las imágenes fuera de la vista.
 - **Se prueba (verificador):** panel de red al entrar, al abrir sin tocar, al buscar y al reabrir.
+
+### R-UI-11 · Cada acción dice qué hace
+
+**Por qué:** un ícono solo obliga a pulsar para averiguar qué hace; la persona desactiva cuando
+quería editar, y el lector de pantalla anuncia «botón» sin nombre.
+Fuente: Nielsen, heurística 6 (reconocer antes que recordar) · WCAG 2.2, criterios 1.1.1 y 4.1.2.
+
+- **Al diseñar:** cada botón de solo ícono lleva su texto (verbo + objeto: «Editar el producto»).
+- **Al construir:**
+  1. Todo botón o enlace de solo ícono tiene tooltip y nombre accesible con el mismo texto.
+  2. El tooltip sale de la pieza compartida del proyecto; nunca `title` nativo ni uno armado a mano.
+  3. Mismo lugar y misma demora en toda la app; no tapa el control ni se queda pegado.
+  4. El botón con texto visible no repite ese texto en un tooltip.
+- **Se prueba:** el verificador pasa el mouse por cada ícono y comprueba que el tooltip aparece, se
+  lee y se va; la guardia del repo rechaza `title` o tooltips fuera de la pieza.
+
+### R-UI-12 · Una pieza compartida por cada cosa que se repite
+
+**Por qué:** una copia hecha a mano se ve distinta y se arregla aparte; la persona deja de
+reconocer los botones, avisos y cargas, y el arreglo que no llegó a la copia queda roto.
+Fuente: Nielsen, heurística 4 (consistencia y estándares) · DRY.
+
+- **Al diseñar:** el prototipo usa las piezas del proyecto (botón, aviso, toast, carga, tabla,
+  tooltip, diálogo); lo que no existe se marca «pieza nueva» y se diseña una vez.
+- **Al construir:**
+  1. Antes de escribir un botón, aviso, toast, indicador de carga, tabla, tooltip o diálogo, se
+     busca la pieza compartida y se usa esa.
+  2. Si falta una variante, se agrega a la pieza compartida, no a la pantalla.
+  3. La pantalla solo pone posición y márgenes; color, tamaño, ícono y texto los pone la pieza.
+  4. Donde la regla se puede detectar en el código, hay una guardia que falla en las pruebas.
+- **Se prueba:** guardias del repo en cada `npm test`; el verificador compara la misma pieza entre
+  pantallas; la revisión del PR busca copias.
+
+### R-UI-13 · El Excel sale listo para usar
+
+**Por qué:** quien descarga el Excel lo usa para sumar, filtrar o mandarlo; un volcado plano lo
+obliga a acomodarlo cada vez, un código o un monto mal tipado se pierde o no suma, y un archivo
+llamado `descarga (3).xlsx` o `Juan%20P%C3%A9rez` no se encuentra después.
+Fuente: Nielsen, heurísticas 2 (lenguaje del usuario), 4 (consistencia) y 8 (diseño estético).
+
+- **Al diseñar:** el spec lista las columnas en orden, con su nombre para la persona y su tipo
+  (texto, número, monto, fecha), dice que exporta lo mismo que filtra la pantalla y cómo se llama
+  el archivo.
+- **Al construir:**
+  1. Encabezado en negrita y fijo al bajar, con filtro en cada columna.
+  2. Ancho de cada columna según su contenido; nada cortado ni «#####».
+  3. Montos como número con dos decimales y moneda; fechas como fecha; códigos y documentos
+     como texto (no pierden ceros).
+  4. Exporta exactamente los filtros de la pantalla, sin paginar.
+  5. Colores del sistema: el encabezado con el color principal de la marca y el texto en blanco,
+     bordes suaves; el color de una fila o celda significa lo mismo que en la pantalla (por
+     ejemplo, anulado en rojo). Ningún color suelto que la app no use.
+  6. El archivo se descarga con un nombre legible que dice qué es y de cuándo, en español y sin
+     códigos raros: `productos-2026-12-10.xlsx`, `comprobantes-diciembre-2026.xlsx`. Nunca
+     `download.xlsx`, un id, un UUID ni el texto escapado (`%20`, `%C3%A9`). Lo fija el
+     servidor en la cabecera de la descarga, con tildes bien escritas.
+  7. Se arma con la pieza compartida del proyecto.
+- **Se prueba (probador):** descarga con un filtro puesto; el archivo baja con su nombre legible;
+  ábrelo y comprueba encabezado con los colores del sistema, anchos, que los montos sumen, que los
+  códigos conserven ceros y que las filas coincidan con la pantalla.
+
+### R-UI-14 · Sin textos de ayuda que nadie pidió
+
+**Por qué:** quien usa la pantalla conoce su negocio; una línea gris que le explica lo que ya sabe
+es lectura obligada que no aporta. Cuando todas las etiquetas traen nota, la persona deja de
+leerlas y se salta la única que importaba, y el formulario se alarga y parece difícil.
+Fuente: Nielsen, heurística 8 (diseño estético y minimalista) · carga cognitiva.
+
+- **Al diseñar:** el prototipo no lleva notas bajo los campos ni párrafos explicativos en las
+  secciones. Si un dato no se entiende con su nombre, primero se cambia el nombre.
+- **Al construir:**
+  1. Ninguna línea ni párrafo de ayuda bajo una etiqueta, un campo, una sección o un formulario
+     que explique qué es, por qué existe, qué hace el sistema por dentro o un ejemplo de negocio.
+  2. Si el nombre y el placeholder no bastan, se cambia el nombre; no se agrega una nota.
+  3. En el peor de los casos, lo que de verdad necesita explicación va detrás de un ícono de
+     información junto a la etiqueta, que la muestra al pasar el mouse o al pulsarlo, con la pieza
+     compartida de tooltip (R-UI-11, R-UI-12). Nunca a la vista.
+  4. Se quedan: el error del campo (R-UI-03), el contador de caracteres, la unidad o el formato
+     que no se adivina, y el aviso de una consecuencia que no se deshace.
+- **Se prueba:** el verificador marca todo texto chico en gris bajo un campo o una sección; la
+  revisión del PR busca notas de ayuda nuevas en formularios.
+
+### R-UI-15 · Filtros con muchas opciones van en un selector
+
+**Por qué:** una fila de siete u ocho botones ocupa todo el ancho, se parte en dos o tres líneas y
+empuja la lista hacia abajo; la persona tiene que recorrer todos para encontrar el suyo. Pasado un
+puñado de opciones, un selector las guarda en un solo control y deja a la vista lo que importa.
+Fuente: Nielsen Norman Group, listas desplegables frente a botones de opción · Nielsen,
+heurística 8 (diseño estético y minimalista).
+
+- **Al diseñar:** por cada filtro se cuenta cuántas opciones tiene, «Todos» incluido, y si se
+  puede elegir una o varias.
+- **Al construir:**
+  1. Hasta 5 opciones, botones (pastillas o segmentos) en una sola fila.
+  2. Más de 5, o una lista que crece con los datos: un selector con su etiqueta a la vista
+     («Estado: Todos ▾»). Si hay que poder elegir varias a la vez, un selector múltiple, nunca
+     una fila de casillas o botones.
+  3. Un filtro de sí o no (`Con alerta`, `Solo con captcha`) es un botón que se prende y se apaga,
+     no una opción dentro del selector.
+  4. El selector elegido se distingue a simple vista del que está en «Todos».
+  5. Se arma con la pieza compartida del proyecto (R-UI-12).
+- **Se prueba (verificador):** cuenta los botones de cada grupo de filtro en la captura; un grupo
+  de más de 5 es hallazgo.
+
+### R-UI-16 · Filas que se leen solas: encabezado y orden
+
+**Por qué:** una lista sin encabezado obliga a adivinar qué es cada número («36 min 18 s» ¿es la
+espera, la duración, cuánto falta?), y cuando el dato que identifica la fila va escondido en la
+mitad de una línea gris, hay que leer fila por fila para encontrar la que se busca.
+Fuente: Nielsen, heurísticas 4 (consistencia) y 6 (reconocer antes que recordar).
+
+- **Al diseñar:** por cada lista se decide qué dato identifica la fila (la nave, el cliente, el
+  número de contrato) y el orden de las columnas, de lo que identifica a lo que acompaña.
+- **Al construir:**
+  1. Toda lista con columnas lleva encabezado en cada columna. Si en celular la fila pasa a
+     tarjeta, el encabezado se va y cada número que no se entiende solo lleva su palabra
+     («Duró 36 min»).
+  2. El dato que identifica la fila va primero después del estado, y resaltado (negrita); lo que
+     lo acompaña (código, manifiesto) va al lado o debajo, más tenue.
+  3. Un número sin unidad ni encabezado no se muestra.
+  4. No se repite en cada fila un dato que es igual en casi todas («intento 1»): se muestra solo
+     cuando cambia algo (desde el segundo intento).
+  5. El motivo de una falla va bajo el estado y en palabras (R-UI-04.4).
+- **Se prueba (verificador):** la captura de cada lista en escritorio muestra el encabezado; en
+  celular, ningún número suelto sin su palabra.

@@ -19,7 +19,8 @@ qué pieza se cumple cada regla en ese código.
 
 Lo que cubre, porque se ve sin guardar nada:
 
-- Completas: R-UI-05 a R-UI-10.
+- Completas: R-UI-05 a R-UI-10 y R-UI-14 (toda línea o párrafo de ayuda en gris bajo un campo o una sección es hallazgo, salvo lo que la regla deja).
+- Completas también R-UI-15 (un grupo de más de 5 botones de filtro es hallazgo) y R-UI-16 (lista con columnas sin encabezado, o número suelto sin su palabra en celular).
 - De las cuatro primeras: 01.4, 02.1–02.3, 04.2–04.4. La 02.4 (doble envío)
   se revisa en el código.
 
